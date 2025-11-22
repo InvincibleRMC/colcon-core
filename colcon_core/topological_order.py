@@ -1,13 +1,20 @@
 # Copyright 2016-2018 Dirk Thomas
 # Licensed under the Apache License, Version 2.0
 
+from typing import List
+from typing import Iterable
+
 from colcon_core.package_decorator import add_recursive_dependencies
 from colcon_core.package_decorator import get_decorators
+from colcon_core.package_decorator import PackageDecorator
+from colcon_core.dependency_descriptor import DependencyDescriptor
 
 
 def topological_order_packages(
-    descriptors, direct_categories=None, recursive_categories=None,
-):
+    descriptors: Iterable[DependencyDescriptor],
+    direct_categories=None,
+    recursive_categories=None,
+) -> List[PackageDecorator]:
     """
     Order packages topologically.
 
@@ -25,7 +32,7 @@ def topological_order_packages(
     return topological_order_decorators(decorators)
 
 
-def topological_order_decorators(decorators):
+def topological_order_decorators(decorators: List[PackageDecorator]) -> List[PackageDecorator]:
     """
     Order decorated package descriptors topologically.
 

@@ -5,6 +5,32 @@ from colcon_core.package_descriptor import PackageDescriptor
 from colcon_core.topological_order import topological_order_packages
 import pytest
 
+def test_run_topological_order_packages() -> None:
+    d1 = PackageDescriptor('/some/path')
+    d1.name = 'a'
+
+    d1.dependencies['run'].add('d')
+    d2 = PackageDescriptor('/other/path')
+    d2.name = 'b'
+    d2.dependencies['run'].add('d')
+
+    d3 = PackageDescriptor('/another/path')
+    d3.name = 'c'
+    d3.dependencies['run'].add('d')
+
+    d4 = PackageDescriptor('/yet-another/path')
+    d4.name = 'd'
+    d4.dependencies['run'].add('e')
+
+
+    d5 = PackageDescriptor('/yet-another/path')
+    d5.name = 'e'
+    
+
+    decos = topological_order_packages(
+        {d1, d2, d3, d4, d5})
+    names = [d .descriptor.name for d in decos]
+    assert names == ['a', 'b', 'c', 'd', 'e']
 
 def test_topological_order_packages():
     d1 = PackageDescriptor('/some/path')
